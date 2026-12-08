@@ -5,13 +5,13 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Nyxen – Launch your token on Elysium</title>
 <link rel="icon" type="image/png" href="/favicon.png">
-<meta name="description" content="Nyxen: launch a bonding-curve token on Elysium, Hyperliquid's L2. Name, ticker, curve, one signature. Earn a fee on every buy and sell.">
+<meta name="description" content="Nyxen: launch a token on Elysium, Hyperliquid's L2. Live on a Uniswap v4 pool from the first second, tracked by Dexscreener and GMGN. Earn a fee on every trade.">
 <link rel="canonical" href="https://nyxenpad.xyz/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Nyxen">
 <meta property="og:url" content="https://nyxenpad.xyz/">
 <meta property="og:title" content="Nyxen – Put your token in orbit">
-<meta property="og:description" content="Bonding-curve launchpad on Elysium, Hyperliquid's L2. One signature, HYPE liquidity from the first buy, and a creator fee on every trade.">
+<meta property="og:description" content="Token launchpad on Elysium, Hyperliquid's L2. One signature, a live HYPE pool from the first second, and a creator fee on every trade.">
 <meta property="og:image" content="https://nyxenpad.xyz/og.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -19,14 +19,14 @@
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:site" content="@nyxenpadxyz">
 <meta name="twitter:title" content="Nyxen – Put your token in orbit">
-<meta name="twitter:description" content="Bonding-curve launchpad on Elysium. One signature, HYPE liquidity, creator fees on every trade.">
+<meta name="twitter:description" content="Token launchpad on Elysium. One signature, a live HYPE pool, creator fees on every trade.">
 <meta name="twitter:image" content="https://nyxenpad.xyz/og.png">
 <meta name="theme-color" content="#050308">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
 <link rel="preconnect" href="https://esm.sh" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400..700;1,6..72,400..600&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400..700;1,6..72,400..600&family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/css/style.css">
 </head>
 <body class="loading">
@@ -35,13 +35,8 @@
 
 <!-- ================= LOADER ================= -->
 <div id="loader" role="status" aria-live="polite" aria-label="Loading Nyxen">
-  <div class="lbeam"></div>
-  <div class="ldust" id="ldDust"></div>
   <div class="ld">
-    <div class="lstage">
-      <div class="lpod"><i></i></div>
-      <div class="llogo"><img src="/logos/nyxen-mark.webp" alt=""><span class="lshine"></span></div>
-    </div>
+    <div class="lmark"><span class="glow"></span><span class="ring"></span><img src="/logos/nyxen-mark.webp" alt=""><span class="shine"></span></div>
     <div class="lname" id="lname"><span class="ln1">Nyxen</span> <span class="ln2">Launchpad</span></div>
     <div class="lmeta"><span class="lline"><i id="ibar"></i></span><span id="istat">Opening Elysium</span></div>
   </div>
@@ -71,10 +66,10 @@
   </div>
   <div class="mp-ca" id="mpCa"><span class="mp-ca-l">CA Official :</span><code id="mpCaV">Soon</code><button type="button" class="mp-ca-b" id="mpCaB" hidden>Copy</button></div>
   <nav class="mcards" aria-label="Menu">
-    <a class="mcard" href="#explore" data-close><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg></i><span><b>Explore</b><small>Every curve on Elysium, live from chain</small></span></a>
-    <a class="mcard" href="#launch" data-close><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19c4-1 6-3 7-7m0 0c1-4 4-7 8-8-1 4-4 7-8 8zm0 0L8 8"/></svg></i><span><b>Launch</b><small>Name, ticker, curve, one signature</small></span></a>
-    <a class="mcard" href="#fees" data-close><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v18M16 7.5c0-1.7-1.8-3-4-3s-4 1.3-4 3 1.8 3 4 3 4 1.3 4 3-1.8 3-4 3-4-1.3-4-3"/></svg></i><span><b>Earnings</b><small>Creator fees from your curves</small></span></a>
-    <a class="mcard" href="#faq" data-close><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M9.5 9a2.5 2.5 0 1 1 3.5 2.3c-.7.3-1 1-1 1.7M12 17h.01"/></svg></i><span><b>FAQ</b><small>Costs, curves and safety</small></span></a>
+    <a class="mcard" href="#explore" data-close><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg></i><span><b>Explore</b><small>Every token on Elysium, live</small></span></a>
+    <a class="mcard" href="#launch" data-close><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19c4-1 6-3 7-7m0 0c1-4 4-7 8-8-1 4-4 7-8 8zm0 0L8 8"/></svg></i><span><b>Launch</b><small>Name, ticker, photo, one signature</small></span></a>
+    <a class="mcard" href="#fees" data-close><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v18M16 7.5c0-1.7-1.8-3-4-3s-4 1.3-4 3 1.8 3 4 3 4 1.3 4 3-1.8 3-4 3-4-1.3-4-3"/></svg></i><span><b>Earnings</b><small>Creator fees from your tokens</small></span></a>
+    <a class="mcard" href="#faq" data-close><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M9.5 9a2.5 2.5 0 1 1 3.5 2.3c-.7.3-1 1-1 1.7M12 17h.01"/></svg></i><span><b>FAQ</b><small>Costs, fees and safety</small></span></a>
   </nav>
   <div class="mp-foot">
     <button class="btn wallet-btn" type="button" data-wallet>Connect wallet</button>
@@ -87,20 +82,19 @@
 <section class="hero v-home" id="home">
   <canvas id="heroGl" aria-hidden="true"></canvas>
   <div class="sky" id="sky" aria-hidden="true"></div>
-  <div class="hero-fade"></div>
   <div class="wrap">
     <div class="hero-grid">
       <div class="hero-in">
         <span class="chipline h-in" style="--d:.05s"><i></i>Live on Elysium · Hyperliquid L2</span>
-        <h1 class="h1" id="heroH">Launch where <span class="gt">Hyperliquid</span> lives.</h1>
-        <p class="lede h-in" style="--d:.35s">Pick a name, a ticker and a price curve. One signature puts your token on Elysium with a bonding curve that always has liquidity. You earn a fee on every buy and sell, paid in HYPE.</p>
+        <h1 class="h1 h-in" id="heroH" style="--d:.15s">Launch where <span class="gt">Hyperliquid</span> lives.</h1>
+        <p class="lede h-in" style="--d:.35s">Pick a name, a ticker and a photo. One signature puts your token on Elysium with a live HYPE pool, so it shows up on Dexscreener and GMGN. You earn a fee on every buy and sell, paid in HYPE.</p>
         <div class="cta h-in" style="--d:.48s">
           <a class="btn pri mag" href="#launch">Launch a token →</a>
-          <a class="btn mag" href="#explore">Explore curves</a>
+          <a class="btn mag" href="#explore">Explore tokens</a>
         </div>
         <div class="stats h-in" style="--d:.6s">
-          <div class="stat"><b id="stTok" data-count>—</b><span>curves on Elysium</span></div>
-          <div class="stat"><b id="stLock">—</b><span>HYPE in curves</span></div>
+          <div class="stat"><b id="stTok" data-count>—</b><span>tokens on Elysium</span></div>
+          <div class="stat"><b id="stLock">—</b><span>24h volume</span></div>
           <div class="stat"><b id="stHype">—</b><span>HYPE price</span></div>
         </div>
       </div>
@@ -109,7 +103,7 @@
         <div class="or-path" id="orPath1"></div><div class="or-path" id="orPath2"></div>
         <div id="moons"></div>
         <div id="sats"></div>
-        <div class="emb" id="emb"><img src="/logos/nyxen-mark.webp" alt=""></div>
+        <div class="emb" id="emb"><div class="emb-in"><div class="o3 " style="--t:28px;--n:12"><span class="f fb"></span><i style="--k:1"></i><i style="--k:2"></i><i style="--k:3"></i><i style="--k:4"></i><i style="--k:5"></i><i style="--k:6"></i><i style="--k:7"></i><i style="--k:8"></i><i style="--k:9"></i><i style="--k:10"></i><i style="--k:11"></i><i style="--k:12"></i><span class="f ff"><img src="/logos/nyxen-mark.webp" alt=""></span></div></div></div>
         <div class="olabel" id="olabel"><b>●</b> live on Elysium</div>
       </div>
     </div>
@@ -133,21 +127,22 @@
 <section class="sec v-home" id="explore">
   <div class="wrap">
     <div class="sec-head reveal">
-      <div><span class="kick" data-scramble>Explore</span><h2 class="h2">Every curve on Elysium, <span class="gt">live</span>.</h2></div>
+      <div><span class="kick" data-scramble>Explore</span><h2 class="h2">Every token on Elysium, <span class="gt">live</span>.</h2></div>
     </div>
     <div class="ptabs reveal" role="tablist" aria-label="Token lists">
       <button type="button" role="tab" data-tab="trending" aria-selected="true">Trending</button>
       <button type="button" role="tab" data-tab="new" aria-selected="false">New</button>
-      <button type="button" role="tab" data-tab="top" aria-selected="false">Top</button>
-      <button type="button" role="tab" data-tab="curve" aria-selected="false">Almost full</button>
-      <button type="button" role="tab" data-tab="traded" aria-selected="false">Most trades</button>
+      <button type="button" role="tab" data-tab="mcap" aria-selected="false">Top</button>
+      <button type="button" role="tab" data-tab="volume" aria-selected="false">Volume</button>
+      <button type="button" role="tab" data-tab="gainers" aria-selected="false">Gainers</button>
+      <button type="button" role="tab" data-tab="progress" aria-selected="false">Graduating</button>
     </div>
-    <p class="tabdesc reveal" id="tabDesc">Most HYPE traded recently.</p>
+    <p class="tabdesc reveal" id="tabDesc">Hottest tokens on Elysium right now.</p>
     <div class="ex-tools reveal">
-      <div class="sbox"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg><input class="search" id="q" type="search" autocomplete="off" spellcheck="false" placeholder="Find by name, ticker or paste a contract" aria-label="Search tokens"></div>
+      <div class="sbox"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg><input class="search" id="q" type="search" autocomplete="off" spellcheck="false" placeholder="Search any Elysium token by name or ticker" aria-label="Search tokens"></div>
     </div>
     <div class="ex-bar reveal">
-      <span class="live" id="live"><i></i><span id="liveTxt">Live from chain</span><small id="upd"></small></span>
+      <span class="live" id="live"><i></i><span id="liveTxt">Live · data by Montra</span><small id="upd"></small></span>
       <button class="pill" type="button" id="pause">Pause</button>
     </div>
     <div class="tlist" id="rows"><div class="skel"></div><div class="skel"></div><div class="skel"></div><div class="skel"></div><div class="skel"></div><div class="skel"></div></div>
@@ -159,7 +154,7 @@
   <div class="wrap">
     <a class="back" href="#home">← Back to home</a>
     <div class="sec-head">
-      <div><span class="kick">Launch</span><h1 class="h1">Shape your curve.</h1><p class="lede">Four short steps, check the passport, sign. Your token is created by the Mint Club V2 bond contract on Elysium, priced by the curve you draw here, and backed by HYPE from the first buy.</p></div>
+      <div><span class="kick">Launch</span><h1 class="h1">Launch in <span class="gt">one signature.</span></h1><p class="lede">Three short steps, check the passport, sign. Pick what it pairs with, HYPE or another Elysium asset. Your token opens on its own Uniswap v4 pool through Montra's launch contracts, so Dexscreener, GMGN and every wallet can see it right away.</p></div>
     </div>
     <div class="cgrid">
       <form class="cform" id="lf" autocomplete="off" novalidate>
@@ -188,23 +183,12 @@
           </div>
         </div>
         <div class="fs">
-          <h3><i>3</i>Price curve</h3>
-          <div class="qchips"><span>Preset:</span><button type="button" data-curve="gentle">Gentle ×10</button><button type="button" data-curve="classic">Classic ×100</button><button type="button" data-curve="moon">Moon ×1000</button></div>
-          <div class="qchips"><span>Supply:</span><button type="button" data-supply="1000000">1M</button><button type="button" data-supply="100000000">100M</button><button type="button" data-supply="1000000000">1B</button><button type="button" data-supply="10000000000">10B</button></div>
-          <div class="tx2">
-            <div class="fld tx"><div class="tx-top"><label for="fStart">Starting market cap</label><output id="oStart">5<small>HYPE</small></output></div><input id="fStart" type="range" min="0" max="1000" step="1" value="350"><small>Market cap at the very first buy.</small></div>
-            <div class="fld tx"><div class="tx-top"><label for="fMult">Price grows</label><output id="oMult">×100</output></div><input id="fMult" type="range" min="0" max="1000" step="1" value="500"><small>From the first token to the last one.</small></div>
-          </div>
-          <div class="cvbox"><canvas id="cvCanvas"></canvas><div class="cvinfo" id="cvInfo"></div></div>
-        </div>
-        <div class="fs">
-          <h3><i>4</i>Fees, bag &amp; first buy</h3>
-          <div class="tx2">
-            <div class="fld tx"><div class="tx-top"><label for="fMr">Buy fee</label><output id="oMr">1<small>%</small></output></div><input id="fMr" type="range" min="0" max="10" step="0.1" value="1"><small>Paid to you on every buy.</small></div>
-            <div class="fld tx"><div class="tx-top"><label for="fBr">Sell fee</label><output id="oBr">1<small>%</small></output></div><input id="fBr" type="range" min="0" max="10" step="0.1" value="1"><small>Paid to you on every sell.</small></div>
-          </div>
-          <div class="fld tx"><div class="tx-top"><label for="fPre">Creator bag (free at launch)</label><output id="oPre">0<small>%</small></output></div><input id="fPre" type="range" min="0" max="10" step="0.5" value="0"><small>Tokens minted to you for free when the curve opens. Buyers can see this. 0% is the fairest launch.</small></div>
-          <div class="fld"><label for="fDev">HYPE to buy at launch (optional)</label><input id="fDev" inputmode="decimal" placeholder="0"><small>A second transaction right after the launch, so you get a bag at the lowest price.</small></div>
+          <h3><i>3</i>Pair, fees &amp; first buy</h3>
+          <div class="fld"><label>Paired with</label><div class="qchips qpairs" id="qChips"></div><small id="qInfo"></small></div>
+          <div class="fld"><label>Trade fee</label><div class="qchips" id="tierChips"></div><small id="feeInfo"></small></div>
+          <div class="fld"><label>Fees go to</label><div class="qchips"><button type="button" data-route="me">My wallet</button><button type="button" data-route="holders">Token holders</button></div></div>
+          <div class="fld"><label>Sniper guard</label><div class="qchips" id="winChips"></div><small id="winInfo"></small></div>
+          <div class="fld"><label for="fDev" id="devLbl">HYPE to buy at launch (optional)</label><input id="fDev" inputmode="decimal" placeholder="0"><small>Bought in the same transaction, before anyone else, with no sniper fee.</small></div>
         </div>
         <div class="fstat" id="fStat" role="status"></div>
         <button class="btn pri mag" id="fGo" type="submit" style="padding:18px 22px;font-size:16px">Sign &amp; launch on Elysium</button>
@@ -214,8 +198,8 @@
         <div class="pp-top"><span class="pp-img" id="pImg">NY</span><span class="nm"><b id="pName">Elysian Rabbit</b><span id="pSym">$NYX</span></span></div>
         <p class="pp-desc" id="pDesc">Your description shows up here.</p>
         <div class="pp-grid" id="pGrid"></div>
-        <div class="pp-raise"><span>HYPE in the curve<br>if it sells out</span><b id="pRaise">—</b></div>
-        <p class="pp-note">The Mint Club V2 contract on Elysium enforces these numbers. Fees shown go to you, minus the protocol's share. A small creation fee in HYPE is shown in your wallet before you sign.</p>
+        <div class="pp-raise"><span>Shows up on</span><b style="font-size:15px">Dexscreener · GMGN · Montra</b></div>
+        <p class="pp-note">Montra's launch contracts on Elysium enforce these numbers. Supply is fixed at 1 billion and the pool opens with no team allocation. Your wallet shows the exact cost before you sign.</p>
       </div>
     </div>
   </div>
@@ -255,28 +239,28 @@
   <div class="wrap">
     <a class="back" href="#home">← Back to home</a>
     <div class="sec-head">
-      <div><span class="kick">Earnings</span><h1 class="h1">Your creator fees.</h1><p class="lede">Every buy and sell on your curves pays you the fee you picked. It builds up in one balance. Claim it here and unwrap it to HYPE.</p></div>
+      <div><span class="kick">Earnings</span><h1 class="h1">Your creator fees.</h1><p class="lede">Every buy and sell on your tokens pays you your share of the trade fee, in HYPE. It waits in each pool until you claim it here.</p></div>
     </div>
     <div class="mf-card" id="mfCard"></div>
-    <div class="mf-card"><div><b style="font:600 18px var(--display)">Your curves</b><p class="mf-foot" style="margin-top:6px">Tokens created from the connected wallet on Elysium.</p></div><div class="my-toks" id="myToks"></div></div>
+    <div class="mf-card"><div><b style="font:600 18px var(--display)">Your tokens</b><p class="mf-foot" style="margin-top:6px">Tokens launched from the connected wallet on Elysium.</p></div><div class="my-toks" id="myToks"></div></div>
   </div>
 </section>
 
 <!-- ================= HOW ================= -->
 <section class="sec v-home" id="how">
   <div class="wrap">
-    <div class="reveal"><span class="kick" data-scramble>How it works</span><h2 class="h2">From idea to curve<br>in three hops.</h2></div>
+    <div class="reveal"><span class="kick" data-scramble>How it works</span><h2 class="h2">From idea to token<br>in three hops.</h2></div>
     <div class="hops" id="hops">
       <div class="hop-line"><i id="hopLine"></i></div>
-      <div class="hop reveal tilt"><span class="moon">1</span><h3>Launch</h3><p>Name, ticker, photo and a price curve. One transaction from your wallet creates the token and its bonding curve on Elysium.</p></div>
-      <div class="hop reveal tilt" style="--rd:.08s"><span class="moon">2</span><h3>Trade</h3><p>Anyone can buy straight from the curve with HYPE, or sell back into it. The price follows the curve, so there is always liquidity.</p></div>
-      <div class="hop reveal tilt" style="--rd:.16s"><span class="moon">3</span><h3>Earn</h3><p>Every buy and sell pays the fee you set. Claim it on the Earnings page whenever you like, then unwrap it to HYPE.</p></div>
+      <div class="hop reveal tilt"><span class="hopn">1</span><h3>Launch</h3><p>Name, ticker and photo. One transaction from your wallet creates the token and opens its HYPE pool on Elysium.</p></div>
+      <div class="hop reveal tilt" style="--rd:.08s"><span class="hopn">2</span><h3>Trade</h3><p>Anyone can buy with HYPE or sell back, here or on any app that reads Elysium pools, like Dexscreener and GMGN.</p></div>
+      <div class="hop reveal tilt" style="--rd:.16s"><span class="hopn">3</span><h3>Earn</h3><p>Every buy and sell pays your share of the fee you picked. Claim it as HYPE on the Earnings page whenever you like.</p></div>
     </div>
     <div class="ftable reveal">
-      <div class="frow"><span>Launching</span><p>Mint Club's small creation fee in HYPE, plus gas. Elysium gas costs a fraction of a cent.</p></div>
-      <div class="frow"><span>Liquidity</span><p>Every HYPE paid into the curve stays locked in the bond contract. Sellers are paid back from it.</p></div>
-      <div class="frow"><span>Your fee</span><p>0% to 10% on buys and sells, set at launch. The protocol keeps a small share of it.</p></div>
-      <div class="frow"><span>Supply</span><p>Fixed at launch. New tokens only come from buys on the curve, and sells burn them.</p></div>
+      <div class="frow"><span>Launching</span><p>No launch fee today, only Elysium gas, which costs a fraction of a cent. A first buy is optional.</p></div>
+      <div class="frow"><span>Liquidity</span><p>The pool is opened by the launch contract, not the creator. The creator never holds the liquidity.</p></div>
+      <div class="frow"><span>Your fee</span><p>1%, 2%, 3%, 5% or 10% per trade, paid in the token's pair. 0.4% goes to the protocol, a slice stays with the pool, and the rest is yours.</p></div>
+      <div class="frow"><span>Supply</span><p>1 billion tokens, fixed at launch. No team allocation, everyone buys from the same pool.</p></div>
     </div>
   </div>
 </section>
@@ -284,13 +268,13 @@
 <!-- ================= FAQ ================= -->
 <section class="sec v-home" id="faq">
   <div class="wrap faqgrid">
-    <div class="reveal"><span class="kick" data-scramble>FAQ</span><h2 class="h2">Before you step in.</h2><p class="lede">Still unsure? Launch without a first buy and with no creator bag. It only costs the creation fee and gas.</p></div>
+    <div class="reveal"><span class="kick" data-scramble>FAQ</span><h2 class="h2">Before you step in.</h2><p class="lede">Still unsure? Launch without a first buy. It only costs gas.</p></div>
     <div class="faq reveal">
-      <details><summary>What is Nyxen?</summary><p>An independent site for launching and trading tokens on Elysium, Kinetiq's Layer 2 for Hyperliquid. It talks to the Mint Club V2 bond contracts on Elysium, so every token is a standard Mint Club token that any explorer and wallet can read.</p></details>
-      <details><summary>What is a bonding curve?</summary><p>A price that depends on supply. The first tokens are cheap, and each buy moves the price up along the curve you drew. Selling moves it back down. The contract holds the HYPE, so you can always sell back into the curve.</p></details>
-      <details><summary>How much does it cost?</summary><p>The Mint Club creation fee, shown in your wallet before you sign, plus Elysium gas. A first buy is optional.</p></details>
-      <details><summary>Where do the fees go?</summary><p>You set a buy fee and a sell fee from 0% to 10%. Most of it goes to you as the creator, and the protocol keeps a share. Your fees build up as wrapped HYPE that you claim on the Earnings page.</p></details>
-      <details><summary>Can the creator pull the liquidity?</summary><p>No. The HYPE sits in the bond contract and only leaves when someone sells tokens back to the curve. Nobody can withdraw it.</p></details>
+      <details><summary>What is Nyxen?</summary><p>An independent site for launching and trading tokens on Elysium, Kinetiq's Layer 2 for Hyperliquid. It launches through Montra's open launch contracts, so every token gets its own Uniswap v4 pool that Dexscreener, GMGN, explorers and wallets can read.</p></details>
+      <details><summary>Will my token show on Dexscreener and GMGN?</summary><p>Yes. Your token trades in a regular pool on Elysium from the first second, so trackers that follow Elysium pools pick it up on their own, usually within minutes of the first trades.</p></details>
+      <details><summary>How much does it cost?</summary><p>There is no launch fee right now, only Elysium gas. A first buy is optional. Your wallet shows the exact total before you sign.</p></details>
+      <details><summary>Where do the fees go?</summary><p>You pick a trade fee of 1% to 10%. The protocol takes 0.4%, a slice stays in the pool, and the rest goes to you, or to the token's holders if you choose that. It is paid in the token's pair, HYPE or whatever you picked, and you claim it on the Earnings page.</p></details>
+      <details><summary>Can the creator pull the liquidity?</summary><p>The creator never holds the pool's liquidity. It is opened by the launch contract, and the creator only receives their share of trade fees.</p></details>
       <details><summary>What do I need?</summary><p>A wallet like MetaMask or Rabby with some HYPE on Elysium. Bridge HYPE from HyperEVM through Elysium's official bridge. On a phone, open this site inside your wallet app's browser.</p></details>
       <details><summary>Is this financial advice?</summary><p>No. New tokens are extremely risky and most lose their value. Only use money you can afford to lose.</p></details>
     </div>
@@ -300,7 +284,7 @@
 <section class="closer v-home">
   <div class="wrap">
     <div class="box reveal">
-      <div><span class="kick">Ready</span><h2 class="h2">Your curve. <span class="gt">Your fees.</span></h2><p class="lede">One signature away from a live token on Elysium.</p><div class="cta"><a class="btn pri mag" href="#launch">Launch now →</a><a class="btn mag" href="#fees">Check earnings</a></div></div>
+      <div><span class="kick">Ready</span><h2 class="h2">Your token. <span class="gt">Your fees.</span></h2><p class="lede">One signature away from a live token on Elysium.</p><div class="cta"><a class="btn pri mag" href="#launch">Launch now →</a><a class="btn mag" href="#fees">Check earnings</a></div></div>
       <img src="/logos/nyxen.webp" alt="">
     </div>
   </div>
@@ -310,9 +294,9 @@
   <div class="wrap">
     <div class="fr"><a class="brand" href="#home"><img src="/logos/nyxen.webp" alt="Nyxen logo"><span>Nyxen</span></a><div class="fl"><a href="#explore">Explore</a><a href="#launch" data-nav="launch">Launch</a><a href="#fees" data-nav="fees">Earnings</a><a href="#how">How it works</a><a href="#faq">FAQ</a></div></div>
     <div class="soc"><a class="sbtn" data-social="x" target="_blank" rel="noopener" aria-label="Nyxen on X"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.75 3h3.07l-6.71 7.67L22 21h-6.18l-4.84-6.33L5.44 21H2.36l7.18-8.2L2 3h6.34l4.37 5.78L17.75 3zm-1.08 16.18h1.7L7.4 4.73H5.58l11.09 14.45z"/></svg><span>X</span></a><a class="sbtn" data-social="telegram" target="_blank" rel="noopener" aria-label="Nyxen on Telegram"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M21.43 4.07 2.98 11.18c-1.26.5-1.25 1.21-.23 1.52l4.74 1.48 1.83 5.62c.22.62.11.86.76.86.5 0 .72-.23 1-.5l2.29-2.23 4.77 3.52c.88.49 1.51.24 1.73-.81l3.13-14.76c.32-1.29-.5-1.87-1.35-1.48zM8.6 13.85l9.1-5.74c.45-.28.87-.13.53.18l-7.8 7.04-.3 3.24-1.53-4.72z"/></svg><span>Telegram</span></a></div>
-    <div>Nyxen is an independent interface for the Mint Club V2 contracts on Elysium (chain 99901). Tokens are created by users. They are highly risky and can lose all value. Not financial advice.</div>
+    <div>Nyxen is an independent interface for Montra's launch contracts on Elysium (chain 99901). Market data by Montra. Tokens are created by users. They are highly risky and can lose all value. Not financial advice.</div>
     <div class="giant" aria-hidden="true">NYXEN</div>
-    <div style="font:500 11px var(--mono);opacity:.55">Build 2026.12.08-e</div>
+    <div style="font:500 11px var(--mono);opacity:.55">Build 2026.12.08-p</div>
   </div>
 </footer>
 
@@ -322,7 +306,7 @@
   <div class="dm-card">
     <div class="dm-ring" id="dmRing"><img src="/logos/nyxen-mark.webp" alt=""></div>
     <h3 id="dmTitle">Launching your token</h3>
-    <ol class="dm-steps" id="dmSteps"><li>Preparing your curve</li><li>Confirm in your wallet</li><li>Creating on Elysium</li><li>Live on Elysium</li></ol>
+    <ol class="dm-steps" id="dmSteps"><li>Saving token details</li><li>Confirm in your wallet</li><li>Opening the pool</li><li>Live on Elysium</li></ol>
     <div class="dm-msg" id="dmMsg"></div>
     <div id="dmCa"></div>
     <div class="dm-act" id="dmAct"></div>

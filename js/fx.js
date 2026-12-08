@@ -194,35 +194,10 @@ async function motion() {
   document.documentElement.classList.add('fx');
   addEventListener('nyxen:view', () => { ST.refresh(); });
 
-  // hero headline: split into words + letters, then rise in
-  const h = document.getElementById('heroH');
-  if (h && !reduce) {
-    const walk = (node) => {
-      [...node.childNodes].forEach((c) => {
-        if (c.nodeType === 3) {
-          const frag = document.createDocumentFragment();
-          c.textContent.split(/(\s+)/).forEach((w) => {
-            if (!w) return;
-            if (/^\s+$/.test(w)) { frag.appendChild(document.createTextNode(' ')); return; }
-            const ws = document.createElement('span'); ws.className = 'w';
-            [...w].forEach((ch) => { const s = document.createElement('span'); s.className = 'ch'; s.textContent = ch; ws.appendChild(s); });
-            frag.appendChild(ws);
-          });
-          c.replaceWith(frag);
-        } else if (c.nodeType === 1) walk(c);
-      });
-    };
-    walk(h);
-    // gradient text needs the gradient on each letter
-    h.querySelectorAll('.gt .ch').forEach((s) => { s.classList.add('gt'); });
-    gsap.set(h.querySelectorAll('.ch'), { yPercent: 115, rotate: 6 });
-    onReady(() => gsap.to(h.querySelectorAll('.ch'), { yPercent: 0, rotate: 0, duration: 1.1, ease: 'expo.out', stagger: 0.024, delay: 0.1, clearProps: 'transform' }));
-  }
-
   // how it works line + hops
   const line = document.getElementById('hopLine');
   if (line) gsap.to(line, { scaleX: 1, ease: 'none', scrollTrigger: { trigger: '#hops', start: 'top 80%', end: 'top 30%', scrub: true } });
-  gsap.utils.toArray('.hop .moon').forEach((m) => {
+  gsap.utils.toArray('.hop .hopn').forEach((m) => {
     gsap.from(m, { scale: 0.2, rotate: -90, duration: 1, ease: 'back.out(2)', scrollTrigger: { trigger: m, start: 'top 85%' } });
   });
 }
@@ -303,6 +278,6 @@ function spot(e) {
 
 scrambles();
 pointerFx();
-motion().catch((e) => console.warn('[nyxen] motion', e));
+onReady(() => setTimeout(() => motion().catch((e) => console.warn('[nyxen] motion', e)), 1000));
 const startGl = () => hero3d().catch((e) => console.warn('[nyxen] three.js off', e));
-if ('requestIdleCallback' in window) requestIdleCallback(startGl, { timeout: 1200 }); else setTimeout(startGl, 300);
+onReady(() => setTimeout(() => { if ('requestIdleCallback' in window) requestIdleCallback(startGl, { timeout: 2000 }); else startGl(); }, 1600));
