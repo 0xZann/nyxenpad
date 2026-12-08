@@ -616,6 +616,7 @@
     $('pDesc').textContent=desc||'Your description shows up here.';
     var g=[['Supply','1B'],['Paired with',Q.symbol],['Trade fee',t.pips/10000+'%'],[LF.route==='me'?'You earn':LF.route==='split'?'Split earns':'Holders earn',creatorPct(t)+'% per trade'],['Sniper guard',w?winLabel(w):'Off'],['First buy',dev>0?dev+' '+Q.symbol:'None'],['Fees go to',LF.route==='me'?(W.acct?short(W.acct):'Your wallet'):LF.route==='split'?'Split · '+LF.split.length+' wallets':'Token holders'],['Launch fee',LF.fee==null||LF.fee===0n?'Free':fmtUnits(LF.fee,4)+' HYPE']];
     $('pGrid').innerHTML=g.map(function(x){return '<div><span>'+x[0]+'</span><b>'+esc(x[1])+'</b></div>'}).join('');
+    lsUpdate();
   }
   /* ---------- foto token (disimpan di Montra, jadi muncul di Montra, Dexscreener dan GMGN) ---------- */
   var PHOTO_ICON='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8a2 2 0 0 1 2-2h1.5l1.2-1.6A1 1 0 0 1 9.5 4h5a1 1 0 0 1 .8.4L16.5 6H18a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2z"/><circle cx="12" cy="12.5" r="3.5"/></svg>';
@@ -661,6 +662,16 @@
   $('photoClear').addEventListener('click',function(){photoReset();renderPreview()});
   photoUI();
   ['fName','fSym','fDesc','fDev'].forEach(function(id){$(id).addEventListener('input',renderPreview)});
+  /* progres langkah launch: 1 nama+ticker, 2 cerita/link, 3 pair & fee siap, 4 tanda tangan */
+  function lsUpdate(){
+    var nm=$('fName').value.trim(),sy=$('fSym').value.trim().replace(/^\$/,'').toUpperCase();
+    var d1=!!nm&&/^[A-Z0-9]{1,12}$/.test(sy),d2=!!($('fDesc').value.trim()||$('fX').value.trim()||$('fTg').value.trim()||$('fWeb').value.trim()||PHOTO.url),d3=d1&&(LF.route!=='split'||splitTotal()===10000);
+    var done=[d1,d2,d3],cur=!d1?1:!d2?2:!d3?3:4;
+    Array.prototype.forEach.call(document.querySelectorAll('#lsteps .ls'),function(el){var n=+el.getAttribute('data-ls');el.classList.toggle('done',n<4&&done[n-1]);el.classList.toggle('on',n===cur)});
+    Array.prototype.forEach.call(document.querySelectorAll('#lsteps .ls-l'),function(el,i){el.classList.toggle('on',!!done[i])});
+    Array.prototype.forEach.call(document.querySelectorAll('.cform .fs[data-fs]'),function(el){var n=+el.getAttribute('data-fs');el.classList.toggle('done',!!done[n-1])});
+  }
+  ['fName','fSym','fDesc','fX','fTg','fWeb'].forEach(function(id){$(id).addEventListener('input',lsUpdate)});
   function fStat(html,kind){var el=$('fStat');el.className='fstat '+(kind||'on');el.innerHTML=html}
   function okUrl(u){return !u||/^https:\/\/[^\s"'<>]+$/i.test(u)}
   function randSalt(){var a=new Uint8Array(32);crypto.getRandomValues(a);return '0x'+Array.prototype.map.call(a,function(b){return b.toString(16).padStart(2,'0')}).join('')}

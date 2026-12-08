@@ -27,7 +27,7 @@
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
 <link rel="preconnect" href="https://esm.sh" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400..700;1,6..72,400..600&family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/css/style.css?v=202612081442">
+<link rel="stylesheet" href="/css/style.css?v=202612081446">
 </head>
 <body class="loading">
 <script>document.documentElement.classList.add('js')</script>
@@ -151,14 +151,18 @@
 
 <!-- ================= LAUNCH ================= -->
 <section class="sec v-launch page-top" id="launch">
+  <div class="lx-bg" aria-hidden="true"><i class="g1"></i><i class="g2"></i><i class="g3"></i><span class="lx-stars"></span></div>
   <div class="wrap">
     <a class="back" href="#home">← Back to home</a>
-    <div class="sec-head">
-      <div><span class="kick">Launch</span><h1 class="h1">Launch in <span class="gt">one signature.</span></h1><p class="lede">Three short steps, check the passport, sign. Pick what it pairs with, HYPE or another Elysium asset. Your token opens on its own Uniswap v4 pool through Montra's launch contracts, so Dexscreener, GMGN and every wallet can see it right away.</p></div>
+    <div class="sec-head lx-head">
+      <div><span class="kick">Launch</span><h1 class="h1">Launch in <span class="gt">one signature.</span></h1><p class="lede">Three short steps, check the passport, sign. Pick what it pairs with, HYPE or another Elysium asset. Your token opens on its own Uniswap v4 pool through Montra's launch contracts, so Dexscreener, GMGN and every wallet can see it right away.</p>
+        <div class="lsteps" id="lsteps"><div class="ls" data-ls="1"><span class="ls-n">1</span><b>Basics</b></div><i class="ls-l"><u></u></i><div class="ls" data-ls="2"><span class="ls-n">2</span><b>Story</b></div><i class="ls-l"><u></u></i><div class="ls" data-ls="3"><span class="ls-n">3</span><b>Pair &amp; fees</b></div><i class="ls-l"><u></u></i><div class="ls" data-ls="4"><span class="ls-n">✦</span><b>Sign</b></div></div>
+      </div>
+      <div class="lx-art" aria-hidden="true"><div class="lx-glow"></div><div class="lx-orb"><div class="lx-spin"><span class="lx-c" style="--a:0deg"><img src="/logos/hype.webp" alt=""></span><span class="lx-c" style="--a:120deg"><img src="/logos/ely.webp" alt=""></span><span class="lx-c" style="--a:240deg"><img src="/logos/nyx.webp" alt=""></span></div></div><div class="lx-logo"><div class="o3" style="--t:26px;--n:10"><span class="f fb"></span><i style="--k:1"></i><i style="--k:2"></i><i style="--k:3"></i><i style="--k:4"></i><i style="--k:5"></i><i style="--k:6"></i><i style="--k:7"></i><i style="--k:8"></i><i style="--k:9"></i><i style="--k:10"></i><span class="f ff"><img src="/logos/nyxen-mark.webp" alt=""></span></div></div></div>
     </div>
     <div class="cgrid">
       <form class="cform" id="lf" autocomplete="off" novalidate>
-        <div class="fs tilt">
+        <div class="fs" data-fs="1">
           <h3><i>1</i>Basics</h3>
           <div class="f2">
             <div class="fld"><label for="fName">Token name</label><input id="fName" maxlength="40" placeholder="Elysian Rabbit"></div>
@@ -173,7 +177,7 @@
             <input id="fImg" type="hidden">
           </div>
         </div>
-        <div class="fs tilt">
+        <div class="fs" data-fs="2">
           <h3><i>2</i>Story &amp; links</h3>
           <div class="fld"><label for="fDesc">Description</label><textarea id="fDesc" maxlength="500" placeholder="Tell people why this token exists."></textarea></div>
           <div class="f3">
@@ -182,7 +186,7 @@
             <div class="fld"><label for="fWeb">Website</label><input id="fWeb" placeholder="https://…"></div>
           </div>
         </div>
-        <div class="fs">
+        <div class="fs" data-fs="3">
           <h3><i>3</i>Pair, fees &amp; first buy</h3>
           <div class="fld"><label>Paired with</label><div class="qchips qpairs" id="qChips"></div><small id="qInfo"></small></div>
           <div class="fld"><label>Trade fee</label><div class="qchips" id="tierChips"></div><small id="feeInfo"></small></div>
@@ -191,11 +195,11 @@
           <div class="fld"><label for="fDev" id="devLbl">HYPE to buy at launch (optional)</label><input id="fDev" inputmode="decimal" placeholder="0"><small>Bought in the same transaction, before anyone else, with no sniper fee.</small></div>
         </div>
         <div class="fstat" id="fStat" role="status"></div>
-        <button class="btn pri mag" id="fGo" type="submit" style="padding:18px 22px;font-size:16px">Sign &amp; launch on Elysium</button>
+        <button class="btn pri mag lgo" id="fGo" type="submit">Sign &amp; launch on Elysium</button>
       </form>
-      <div class="passport tilt" aria-label="Token preview">
-        <div class="pp-label"><span>Token passport</span><span>Elysium · 99901</span></div>
-        <div class="pp-top"><span class="pp-img" id="pImg">NY</span><span class="nm"><b id="pName">Elysian Rabbit</b><span id="pSym">$NYX</span></span></div>
+      <div class="passport tilt" aria-label="Token preview"><span class="pp-holo" aria-hidden="true"></span>
+        <div class="pp-label"><span><i class="gdot"></i> Live preview</span><span>Elysium · 99901</span></div>
+        <div class="pp-top"><span class="pp-orb"><span class="pp-img" id="pImg">NY</span></span><span class="nm"><b id="pName">Elysian Rabbit</b><span id="pSym">$NYX</span></span></div>
         <p class="pp-desc" id="pDesc">Your description shows up here.</p>
         <div class="pp-grid" id="pGrid"></div>
         <div class="pp-raise"><span>Shows up on</span><b style="font-size:15px">Dexscreener · GMGN · Montra</b></div>
@@ -296,7 +300,7 @@
     <div class="soc"><a class="sbtn" data-social="x" target="_blank" rel="noopener" aria-label="Nyxen on X"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.75 3h3.07l-6.71 7.67L22 21h-6.18l-4.84-6.33L5.44 21H2.36l7.18-8.2L2 3h6.34l4.37 5.78L17.75 3zm-1.08 16.18h1.7L7.4 4.73H5.58l11.09 14.45z"/></svg><span>X</span></a><a class="sbtn" data-social="telegram" target="_blank" rel="noopener" aria-label="Nyxen on Telegram"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M21.43 4.07 2.98 11.18c-1.26.5-1.25 1.21-.23 1.52l4.74 1.48 1.83 5.62c.22.62.11.86.76.86.5 0 .72-.23 1-.5l2.29-2.23 4.77 3.52c.88.49 1.51.24 1.73-.81l3.13-14.76c.32-1.29-.5-1.87-1.35-1.48zM8.6 13.85l9.1-5.74c.45-.28.87-.13.53.18l-7.8 7.04-.3 3.24-1.53-4.72z"/></svg><span>Telegram</span></a></div>
     <div>Nyxen is an independent interface for Montra's launch contracts on Elysium (chain 99901). Market data by Montra. Tokens are created by users. They are highly risky and can lose all value. Not financial advice.</div>
     <div class="giant" aria-hidden="true">NYXEN</div>
-    <div style="font:500 11px var(--mono);opacity:.55">Build 2026.12.08-t</div>
+    <div style="font:500 11px var(--mono);opacity:.55">Build 2026.12.08-u</div>
   </div>
 </footer>
 
@@ -332,8 +336,8 @@
 <div class="livenote" id="liveNote" role="status" aria-live="polite"><i class="gdot"></i><span id="lnTxt"></span></div>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-<script src="/js/config.js?v=202612081442"></script>
-<script src="/js/app.js?v=202612081442" defer></script>
-<script type="module" src="/js/fx.js?v=202612081442"></script>
+<script src="/js/config.js?v=202612081446"></script>
+<script src="/js/app.js?v=202612081446" defer></script>
+<script type="module" src="/js/fx.js?v=202612081446"></script>
 </body>
 </html>
