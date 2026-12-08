@@ -544,7 +544,41 @@
   });
 
   /* ---------- launch form ---------- */
-  var LF={quote:HYPE_Q.address,pips:10000,win:30,route:'me',fee:null};
+  var LF={quote:HYPE_Q.address,pips:10000,win:30,route:'me',fee:null,split:[{a:'',p:'50'},{a:'',p:'50'}]};
+  /* split: 2-4 wallet, jatah dalam persen (2 desimal) -> basis 10.000; baris pertama kosong = wallet yang launch */
+  function splitTotal(){return LF.split.reduce(function(t,r){var v=Math.round(parseFloat(String(r.p).replace(',','.'))*100);return t+(isFinite(v)?v:0)},0)}
+  function splitRender(){
+    var B=$('splitBox');B.hidden=LF.route!=='split';if(B.hidden) return;
+    B.innerHTML=LF.split.map(function(r,i){return '<div class="sp-row"><input data-sa="'+i+'" value="'+esc(r.a)+'" placeholder="'+(i===0?'Your wallet (leave empty)':'0x… wallet address')+'" autocomplete="off" spellcheck="false" aria-label="Wallet '+(i+1)+'"><div class="sp-pct"><input data-sp="'+i+'" value="'+esc(r.p)+'" inputmode="decimal" aria-label="Share '+(i+1)+'"><span>%</span></div><button type="button" class="sp-x" data-sx="'+i+'"'+(LF.split.length<=2?' disabled':'')+' aria-label="Remove">×</button></div>'}).join('')+
+      '<div class="sp-foot"><span>Total <b id="spTot"></b></span>'+(LF.split.length<4?'<button type="button" class="pill" data-sadd>+ Add wallet</button>':'<span>Max 4 wallets</span>')+'</div>';
+    splitTot();
+  }
+  /* bagi rata 100% ke semua wallet; sisa pembulatan masuk ke wallet pertama */
+  function splitEven(){var n=LF.split.length,each=Math.floor(10000/n);LF.split.forEach(function(r,i){r.p=String((i===0?10000-each*(n-1):each)/100)})}
+  function splitTot(){var t=splitTotal(),el=$('spTot');if(!el) return;el.textContent=(t/100)+'%';el.className=t===10000?'ok':'bad'}
+  document.addEventListener('input',function(e){
+    var a=e.target.getAttribute&&e.target.getAttribute('data-sa'),p=e.target.getAttribute&&e.target.getAttribute('data-sp');
+    if(a!=null){LF.split[+a].a=e.target.value.trim();renderPreview()}else if(p!=null){LF.split[+p].p=e.target.value;splitTot();renderPreview()}
+  });
+  document.addEventListener('click',function(e){
+    var x=e.target.closest&&e.target.closest('[data-sx]');if(x&&!x.disabled){LF.split.splice(+x.getAttribute('data-sx'),1);splitEven();splitRender();renderPreview();return}
+    if(e.target.closest&&e.target.closest('[data-sadd]')&&LF.split.length<4){LF.split.push({a:'',p:''});splitEven();splitRender();renderPreview()}
+  });
+  function splitParams(acct){
+    var seen={},rec=[],sh=[];
+    for(var i=0;i<LF.split.length;i++){
+      var r=LF.split[i],a=r.a||(i===0?acct:'');
+      if(!/^0x[0-9a-fA-F]{40}$/.test(a||'')) throw new Error('Wallet '+(i+1)+' in your split is not a valid address.');
+      if(seen[lc(a)]) throw new Error('The same wallet is in your split twice.');seen[lc(a)]=1;
+      if(lc(a)===lc(NATIVE)||lc(a)===lc(HOLDERS)) throw new Error('Wallet '+(i+1)+' in your split cannot be used.');
+      var v=Math.round(parseFloat(String(r.p).replace(',','.'))*100);
+      if(!isFinite(v)||v<=0) throw new Error('Every wallet in the split needs a share above 0%.');
+      rec.push(a);sh.push(v);
+    }
+    if(rec.length<2||rec.length>4) throw new Error('A split needs 2 to 4 wallets.');
+    if(sh.reduce(function(t,v){return t+v},0)!==10000) throw new Error('Your split must add up to exactly 100%.');
+    return {r:rec,s:sh};
+  }
   function curTier(){var T=tiersFor(LF.quote);for(var i=0;i<T.length;i++) if(T[i].pips===LF.pips) return T[i];return T[0]||{pips:10000,lp:1000,proto:PROTO_PIPS}}
   function lfFix(){
     var T=tiersFor(LF.quote);if(T.length&&!T.some(function(t){return t.pips===LF.pips})){var best=T[0];T.forEach(function(t){if(Math.abs(t.pips-LF.pips)<Math.abs(best.pips-LF.pips)) best=t});LF.pips=best.pips}
@@ -557,9 +591,11 @@
     $('winChips').innerHTML=Wn.map(function(w){return '<button type="button" data-win="'+w+'"'+(w===LF.win?' class="on"':'')+'>'+(w?winShort(w):'Off')+'</button>'}).join('');
     Array.prototype.forEach.call(document.querySelectorAll('[data-route]'),function(b){b.classList.toggle('on',b.getAttribute('data-route')===LF.route)});
     $('qInfo').textContent=Q.native?'HYPE is Elysium\'s native coin. Most traders hold it.':'Buyers pay in $'+Q.symbol+' and your fees are paid in $'+Q.symbol+'.'+(Q.usd?' 1 '+Q.symbol+' ≈ $'+sig(Q.usd):'');
-    $('feeInfo').innerHTML='Every trade pays <b>'+(t.pips/10000)+'%</b>. '+(LF.route==='me'?'You get <b>'+creatorPct(t)+'%</b>':'Holders share <b>'+creatorPct(t)+'%</b>')+' in $'+esc(Q.symbol)+', the pool keeps '+(t.lp/10000)+'% and the protocol takes '+((t.proto!=null?t.proto:PROTO_PIPS)/10000)+'%.';
+    $('feeInfo').innerHTML='Every trade pays <b>'+(t.pips/10000)+'%</b>. '+(LF.route==='me'?'You get <b>'+creatorPct(t)+'%</b>':LF.route==='split'?'Your split shares <b>'+creatorPct(t)+'%</b>':'Holders share <b>'+creatorPct(t)+'%</b>')+' in $'+esc(Q.symbol)+', the pool keeps '+(t.lp/10000)+'% and the protocol takes '+((t.proto!=null?t.proto:PROTO_PIPS)/10000)+'%.';
     $('winInfo').textContent=LF.win?'Snipers pay up to 99% fee in the first '+winLabel(LF.win)+'. It falls to the normal fee by the end. Your own first buy is free of it.':'No sniper fee. Bots can buy at the normal fee from the first second.';
     $('devLbl').textContent=Q.symbol+' to buy at launch (optional)';
+    splitRender();
+    $('routeInfo').textContent=LF.route==='split'?'Each wallet gets its share of your fee. The split is fixed at launch and cannot be changed later.':LF.route==='holders'?'Your fee goes to everyone holding the token. Fixed at launch.':'';
     renderPreview();
   }
   function winShort(w){return w<60?w+'s':w/60+'m'}
@@ -578,7 +614,7 @@
     $('pName').textContent=name||'Elysian Rabbit';$('pSym').textContent='$'+(sym||'NYX');
     $('pImg').innerHTML=img?'<img src="'+esc(img)+'" alt="" referrerpolicy="no-referrer">':letters(sym||name||'NY');
     $('pDesc').textContent=desc||'Your description shows up here.';
-    var g=[['Supply','1B'],['Paired with',Q.symbol],['Trade fee',t.pips/10000+'%'],[LF.route==='me'?'You earn':'Holders earn',creatorPct(t)+'% per trade'],['Sniper guard',w?winLabel(w):'Off'],['First buy',dev>0?dev+' '+Q.symbol:'None'],['Fees go to',LF.route==='me'?(W.acct?short(W.acct):'Your wallet'):'Token holders'],['Launch fee',LF.fee==null||LF.fee===0n?'Free':fmtUnits(LF.fee,4)+' HYPE']];
+    var g=[['Supply','1B'],['Paired with',Q.symbol],['Trade fee',t.pips/10000+'%'],[LF.route==='me'?'You earn':LF.route==='split'?'Split earns':'Holders earn',creatorPct(t)+'% per trade'],['Sniper guard',w?winLabel(w):'Off'],['First buy',dev>0?dev+' '+Q.symbol:'None'],['Fees go to',LF.route==='me'?(W.acct?short(W.acct):'Your wallet'):LF.route==='split'?'Split · '+LF.split.length+' wallets':'Token holders'],['Launch fee',LF.fee==null||LF.fee===0n?'Free':fmtUnits(LF.fee,4)+' HYPE']];
     $('pGrid').innerHTML=g.map(function(x){return '<div><span>'+x[0]+'</span><b>'+esc(x[1])+'</b></div>'}).join('');
   }
   /* ---------- foto token (disimpan di Montra, jadi muncul di Montra, Dexscreener dan GMGN) ---------- */
@@ -640,6 +676,7 @@
     if(!okUrl(x)||!okUrl(tg)||!okUrl(web)){fStat('Links must start with https://','err');return}
     var Q=quoteOf(LF.quote),dev=devRaw?parseAmt(devRaw):null;if(devRaw&&!dev){fStat('Enter the first buy as a number, like 0.5','err');$('fDev').focus();return}
     if(dev) dev=toD(dev,Q.decimals);if(devRaw&&!dev){fStat('That first buy is too small.','err');return}
+    if(LF.route==='split'){try{splitParams(W.acct||'0x0000000000000000000000000000000000000002')}catch(err){fStat(esc(err.message),'err');return}}
     var btn=$('fGo');launching=true;btn.disabled=true;btn.innerHTML='Connecting…';fStat('Connect your wallet to continue.');
     var acct,m,token,fee,uri,params,suffix=builderSuffix(),cfgId;
     ready().then(function(){
@@ -660,10 +697,10 @@
         return walletClient(m).writeContract({address:Q.address,abi:ERC20,functionName:'approve',args:[MT.factory,dev]}).then(function(h){return waitTx(m,h)});
       });
     }).then(function(){
-      var c=pc(m),first=dev||0n;
+      var c=pc(m),first=dev||0n,split=LF.route==='split'?splitParams(acct):null;
       params={name:name,symbol:sym,metadataURI:uri,profile:{logo:img,description:desc,socials:{telegram:tg,twitter:x,discord:'',website:web,extra:''}},
         configId:BigInt(cfgId),supply:10n**27n,salt:randSalt(),
-        feeRecipients:LF.route==='holders'?[HOLDERS]:[],feeShares:LF.route==='holders'?[10000]:[],
+        feeRecipients:split?split.r:LF.route==='holders'?[HOLDERS]:[],feeShares:split?split.s:LF.route==='holders'?[10000]:[],
         firstBuyAmount:first,firstBuyMinOut:0n,permit:{deadline:0n,v:0,r:'0x'+'0'.repeat(64),s:'0x'+'0'.repeat(64)}};
       dmStep(0,'Checking the launch with Elysium…');
       return c.simulateContract({address:MT.factory,abi:FACTORY_ABI,functionName:'launch',args:[params],value:Q.native?fee+first:fee,account:acct,dataSuffix:suffix}).catch(function(err){
