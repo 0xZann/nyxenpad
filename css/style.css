@@ -658,6 +658,7 @@ body{overflow-x:clip}.cgrid>*,.cform,.cform .fs,.cform .fld{min-width:0;max-widt
 .lx-logo{position:absolute;left:50%;top:50%;width:118px;height:118px;margin:-59px 0 0 -59px;perspective:700px}
 body[data-view="launch"] .lx-logo .o3{animation:sway 5s ease-in-out infinite alternate}
 .lx-orb{position:absolute;left:50%;top:50%;width:270px;height:270px;margin:-135px 0 0 -135px;transform-style:preserve-3d;transform:rotateX(72deg) rotateZ(-14deg)}
+.lx-fr{position:absolute;inset:0;perspective:900px;pointer-events:none;clip-path:polygon(0 63%,100% 37%,100% 100%,0 100%)}.lx-front::before{opacity:.6}
 .lx-orb::before{content:"";position:absolute;inset:0;border-radius:50%;border:1.5px solid rgba(216,200,255,.28);box-shadow:0 0 30px rgba(139,92,246,.25)}
 .lx-spin{position:absolute;inset:0;transform-style:preserve-3d}
 body[data-view="launch"] .lx-spin{animation:lxSpin 16s linear infinite}
