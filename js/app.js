@@ -1101,7 +1101,7 @@
   var ORB={items:[],els:[],moons:[],R:250,last:0,sig:'',rings:[{k:.5,ry:.42,phi:18,spd:1/22,dir:1,path:'orPath1'},{k:.8,ry:.4,phi:-12,spd:1/40,dir:-1,path:'orPath2'}]};
   function orbitItems(){
     var LB=document.querySelector('#dmRing img').getAttribute('src').replace(/nyxen-mark\.webp.*$/,'');
-    return [{s:'Elysium',a:'ely',img:LB+'ely.webp',e:'#0b2a28'},{s:'HYPE',a:'hype',img:LB+'hype.webp',e:'#0f4a43'},{s:'Nyxen',a:'nyx',img:LB+'nyx.webp',e:'#4c1d95'}];
+    return [{s:'Elysium',a:'ely',img:LB+'ely.webp',e:'#0b2a28'},{s:'HYPE',a:'hype',img:LB+'hype.webp',e:'#0f4a43'},{s:'Nyxen',a:'nyx',img:LB+'nyx.webp?v=3',e:'#4c1d95'}];
   }
   function orbitBuild(){
     var it=orbitItems(),sg=it.map(function(x){return x.a}).join();if(sg===ORB.sig) return;ORB.sig=sg;ORB.items=it;
