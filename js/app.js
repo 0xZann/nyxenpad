@@ -611,7 +611,7 @@
   function renderPreview(){
     var name=$('fName').value.trim(),sym=$('fSym').value.trim().replace(/^\$/,'').toUpperCase(),img=PHOTO.preview||safeImg($('fImg').value),desc=$('fDesc').value.trim();
     var dev=parseFloat(($('fDev').value||'').replace(',','.')),t=curTier(),w=LF.win,Q=quoteOf(LF.quote);
-    $('pName').textContent=name||'Elysian Rabbit';$('pSym').textContent='$'+(sym||'NYX');
+    $('pName').textContent=name||'Nyxen Launchpad';$('pSym').textContent='$'+(sym||'NYX');
     $('pImg').innerHTML=img?'<img src="'+esc(img)+'" alt="" referrerpolicy="no-referrer">':letters(sym||name||'NY');
     $('pDesc').textContent=desc||'Your description shows up here.';
     var g=[['Supply','1B'],['Paired with',Q.symbol],['Trade fee',t.pips/10000+'%'],[LF.route==='me'?'You earn':LF.route==='split'?'Split earns':'Holders earn',creatorPct(t)+'% per trade'],['Sniper guard',w?winLabel(w):'Off'],['First buy',dev>0?dev+' '+Q.symbol:'None'],['Fees go to',LF.route==='me'?(W.acct?short(W.acct):'Your wallet'):LF.route==='split'?'Split · '+LF.split.length+' wallets':'Token holders'],['Launch fee',LF.fee==null||LF.fee===0n?'Free':fmtUnits(LF.fee,4)+' HYPE']];
