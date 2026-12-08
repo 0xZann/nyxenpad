@@ -485,7 +485,7 @@
   var QICON={HYPE:'HYPE.svg',KNTQ:'KNTQ.svg',MONTRA:'MONTRA.png',WQQQX:'wQQQx.png',WNVDAX:'wNVDAx.svg',WSPYX:'wSPYx.svg',EQSPCX:'EQSPCX.svg',EQANT:'EQANT.svg',EQTSLA:'EQTSLA.svg',NVDA3L:'NVDA3L.svg',ANT3L:'ANT3L.svg'};
   function qName(sym){return String(sym||'').replace(/^[a-z0-9]+:/i,'')}
   function qIconUrl(sym){var f=QICON[qName(sym).toUpperCase()];return f?'https://montramarkets.xyz/logos/assets/'+f:''}
-  function qIcon(q,sz){var s=sz||22,u=q.native?LBASE+'hype.webp':qIconUrl(q.symbol);return '<span class="qav" style="width:'+s+'px;height:'+s+'px">'+av(qName(q.symbol),q.address)+(u?'<img src="'+esc(u)+'" alt="" referrerpolicy="no-referrer" onerror="this.remove()">':'')+'</span>'}
+  function qIcon(q,sz){var s=sz||22,u=q.native?LBASE+'hype.webp':qIconUrl(q.symbol);return '<span class="qav'+(u?' has':'')+'" style="width:'+s+'px;height:'+s+'px">'+av(qName(q.symbol),q.address)+(u?'<img src="'+esc(u)+'" alt="" referrerpolicy="no-referrer" onerror="this.parentNode.classList.remove(\'has\');this.remove()">':'')+'</span>'}
   function poolIdOf(m,k){return m.v.keccak256(m.v.encodeAbiParameters(KEY_C,[k.currency0,k.currency1,k.fee,k.tickSpacing,k.hooks]))}
   function toUnits(s){try{return BigInt(String(s||'0').split('.')[0])}catch(e){return 0n}}
 
