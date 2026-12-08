@@ -9,7 +9,8 @@ window.NYXEN = {
      this site carries it, and Montra pays you a share of the trading fees of those tokens. */
   builderCode: 'nyxen',
   x: 'https://x.com/nyxenpadxyz',
-  telegram: 'https://t.me/nyxenfamily',
+  telegram: 'https://t.me/nyxenpadxyz',
+  telegramChat: 'https://t.me/useNyxen',
   /* ca: your $NYXEN contract. Empty shows "Soon" in the menu. */
   ca: '',
   /* rpc: optional. Your own Elysium RPC (Alchemy, QuickNode, …) is tried first. */
