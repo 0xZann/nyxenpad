@@ -703,7 +703,7 @@
   function dmDone(sym,a){
     DM.busy=false;var li=dmEls();for(var k=0;k<li.length;k++) li[k].className='ok';
     $('dmRing').className='dm-ring ok';$('dmTitle').innerHTML='<i class="gdot"></i>$'+esc(sym)+' is live on Elysium';
-    $('dmMsg').innerHTML='Your curve is open. Share the contract so people can buy.';
+    $('dmMsg').innerHTML='Your pool is open on Elysium. Share the contract so people can buy.';
     $('dmCa').innerHTML='<div class="dm-ca"><code>'+esc(a)+'</code><button class="btn sm" type="button" data-copy="'+esc(a)+'">Copy</button></div>';
     $('dmAct').innerHTML='<a class="btn pri" href="#token/'+esc(a)+'" data-r="token/'+esc(a)+'" data-dmclose>View token</a><button class="btn" type="button" data-dmclose>Close</button>';
   }
