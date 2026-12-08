@@ -197,7 +197,7 @@
     if(window.matchMedia('(prefers-reduced-motion: reduce)').matches){el.textContent=to.toLocaleString('en-US');return}
     var t0=performance.now();(function f(now){var p=Math.min(1,(now-t0)/1200),e=1-Math.pow(1-p,3);el.textContent=Math.round(from+(to-from)*e).toLocaleString('en-US');if(p<1) requestAnimationFrame(f)})(t0);
   }
-  var TAB_DESC={trending:'Hottest tokens on Elysium right now.',new:'Freshly launched on Elysium.',mcap:'Biggest market caps on Elysium.',volume:'Most traded in the last 24 hours.',gainers:'Biggest 24h price moves up.',progress:'Closest to graduating from the curve.'};
+  var TAB_DESC={trending:'Hottest tokens on Elysium right now.',new:'Freshly launched on Elysium.',mcap:'Biggest market caps on Elysium.',volume:'Most traded in the last 24 hours.',gainers:'Biggest 24h price moves up.',progress:'Closest to graduating.'};
   function setDesc(){$('tabDesc').textContent=ex.q?'Search results across Elysium.':TAB_DESC[ex.tab]}
   function note(t,b){$('rows').innerHTML='<div class="note"><b>'+t+'</b>'+(b?'<p style="margin:0 auto;max-width:56ch">'+b+'</p>':'')+'</div>'}
   function tImg(t){return av(t.symbol||t.name,t.address)+(t.img?'<img src="'+esc(t.img)+'" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer"'+(LOADED[t.img]?' class="ok"':'')+' onload="nyOk(this)" onerror="nyAv(this)">':'')}
@@ -241,7 +241,7 @@
   setInterval(function(){if(ex.live&&!ex.sample&&!document.hidden&&document.body.getAttribute('data-view')==='home'&&!document.body.classList.contains('loading')) load()},25000);
   setInterval(stamp,1000);
   function brandBand(){
-    var w=['Launch on Elysium','Bonding curves','HYPE in, HYPE out','Creator fees every trade','100 ms blocks','No rug, the curve holds it'];
+    var w=['Launch on Elysium','One signature','Pick your pair','Creator fees every trade','100 ms blocks','Live on Dexscreener & GMGN'];
     var s=w.map(function(x){return '<span class="it">'+x+'</span><span class="bstar">✦</span>'}).join('');
     $('band').innerHTML=s+s;
   }
@@ -1008,7 +1008,7 @@
   var reduce=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   (function(){
     var L=$('loader'),ended=false,t0=performance.now(),DUR=reduce?400:2300;
-    var msgs=['Opening Elysium','Reading curves','Almost there','Ready'];
+    var msgs=['Opening Elysium','Reading pools','Almost there','Ready'];
     var n=$('lname'),k=0;
     Array.prototype.forEach.call(n.querySelectorAll('.ln1,.ln2'),function(sp){sp.innerHTML=sp.textContent.split('').map(function(ch){return '<span class="c" style="--i:'+(k++)+'">'+ch+'</span>'}).join('');k+=2});
         function finish(){
