@@ -10,6 +10,7 @@ logos/              nyxen.webp (nav), nyxen-mark.webp (intro + emblem)
 favicon.png
 og.png              link preview banner (Telegram, X, Discord, WhatsApp)
 vercel.json         makes /launch, /fees and /token/0x… open the site
+api/montra.js       Vercel function that forwards photo + token detail uploads to Montra
 ```
 
 Deploy: push this folder to GitHub and import it in Vercel (framework: Other, no build step).

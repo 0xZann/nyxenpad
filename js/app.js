@@ -597,8 +597,16 @@
       img.onerror=function(){URL.revokeObjectURL(src);rej(new Error('Could not read that photo. Try a JPG or PNG.'))};img.src=src;
     });
   }
-  function postJ(u,body,type){return fetch(u,{method:'POST',headers:{'content-type':type},body:body}).then(function(r){return r.json().catch(function(){return {}}).then(function(j){if(!r.ok||!j||!j.uri) throw new Error(j&&j.error?String(j.error):'Upload failed ('+r.status+'). Try again in a moment.');return j.uri})})}
-  function uploadPhoto(blob){return postJ(MAPI+'/metadata/image',blob,blob.type||'image/jpeg')}
+  /* upload lewat /api/montra di Vercel (Montra menolak POST langsung dari domain lain); cadangan: langsung ke Montra */
+  var PROXY=/^https?:$/.test(location.protocol)&&!CFG.preview?(location.origin+'/api/montra'):'';
+  function post1(u,body,type){return fetch(u,{method:'POST',headers:{'content-type':type},body:body}).then(function(r){return r.json().catch(function(){return {}}).then(function(j){if(r.status===404&&!(j&&j.error)) throw {noProxy:true};if(!r.ok||!j||!j.uri) throw new Error(j&&j.error?String(j.error):'Upload failed ('+r.status+'). Try again in a moment.');return j.uri})})}
+  function postM(kind,body,type){
+    var direct=MAPI+(kind==='image'?'/metadata/image':'/metadata');
+    if(!PROXY) return post1(direct,body,type).catch(netErr);
+    return post1(PROXY+'?kind='+kind,body,type).catch(function(e){if(e&&(e.noProxy||e instanceof TypeError)) return post1(direct,body,type).catch(netErr);throw e});
+  }
+  function netErr(e){if(e instanceof TypeError||(e&&e.noProxy)) throw new Error('Could not upload right now. Check your connection and try again.');throw e}
+  function uploadPhoto(blob){return postM('image',blob,blob.type||'image/jpeg')}
   $('fPhoto').addEventListener('change',function(){
     var f=this.files&&this.files[0];this.value='';if(!f) return;
     if(f.type&&!/^image\/(png|jpe?g|webp|gif)$/i.test(f.type)){toast('Use a PNG, JPG, WebP or GIF photo.');return}
@@ -632,7 +640,7 @@
     ready().then(function(){
       acct=W.acct;dmOpen(sym);btn.innerHTML='Preparing…';fStat('Saving your token details…');
       var meta={name:name,symbol:sym,description:desc,image:img};if(web) meta.website=web;if(x) meta.twitter=x;if(tg) meta.telegram=tg;
-      return Promise.all([postJ(MAPI+'/metadata',JSON.stringify(meta),'application/json'),mtConfig(),viem()]);
+      return Promise.all([postM('meta',JSON.stringify(meta),'application/json'),mtConfig(),viem()]);
     }).then(function(r){
       uri=r[0];m=r[2];var c=pc(m);
       return c.readContract({address:MT.factory,abi:FACTORY_ABI,functionName:'launchFee'});
