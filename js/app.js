@@ -355,7 +355,7 @@
       var slow=setTimeout(function(){if(!W.acct) toast('Loading the login window…')},4000);
       return privyConnect().then(function(r){clearTimeout(slow);return r},function(e){clearTimeout(slow);throw e}).catch(function(e){
         walletUI();
-        if(e&&e.pvLoad&&window.ethereum){PV_DEAD=true;toast('Privy could not load, using your browser wallet.');return connect()}
+        if(e&&e.pvLoad&&window.ethereum){PV_DEAD=true;return connect()}
         var m=errMsg(e);if(!/cancelled/.test(m)) toast(m);throw e;
       });
     }
