@@ -143,7 +143,7 @@
 
   /* ---------- explore (token Elysium dari API publik Montra, ada fotonya) ---------- */
   var MAPI='https://api.montramarkets.xyz/api';
-  var LBASE=(function(){try{return document.querySelector('#dmRing img').getAttribute('src').replace(/nyxen-mark\.webp$/,'')}catch(e){return 'logos/'}})();
+  var LBASE=(function(){try{return document.querySelector('#dmRing img').getAttribute('src').replace(/nyxen-mark\.webp.*$/,'')}catch(e){return 'logos/'}})();
   var ex={tab:'trending',list:null,live:true,q:'',at:0,loading:false,anim:true,count:null,vol:null,sample:false,seq:0};
   function num(v){var n=parseFloat(v);return isFinite(n)?n:0}
   function pick(x,keys){if(typeof x==='number') return x;if(x==null||typeof x!=='object') return null;for(var i=0;i<keys.length;i++){var v=x[keys[i]];if(typeof v==='number') return v;if(typeof v==='string'&&isFinite(parseFloat(v))) return parseFloat(v)}return null}
@@ -1100,7 +1100,7 @@
   /* dua cincin orbit: dalam (cepat), luar (pelan, arah berlawanan) + bulan-bulan kecil */
   var ORB={items:[],els:[],moons:[],R:250,last:0,sig:'',rings:[{k:.5,ry:.42,phi:18,spd:1/22,dir:1,path:'orPath1'},{k:.8,ry:.4,phi:-12,spd:1/40,dir:-1,path:'orPath2'}]};
   function orbitItems(){
-    var LB=document.querySelector('#dmRing img').getAttribute('src').replace(/nyxen-mark\.webp$/,'');
+    var LB=document.querySelector('#dmRing img').getAttribute('src').replace(/nyxen-mark\.webp.*$/,'');
     return [{s:'Elysium',a:'ely',img:LB+'ely.webp',e:'#0b2a28'},{s:'HYPE',a:'hype',img:LB+'hype.webp',e:'#0f4a43'},{s:'Nyxen',a:'nyx',img:LB+'nyx.webp',e:'#4c1d95'}];
   }
   function orbitBuild(){
