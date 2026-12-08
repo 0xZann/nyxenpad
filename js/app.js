@@ -1147,7 +1147,7 @@
   /* ---------- launch console demo: semua diketik per huruf (animasi contoh, bukan transaksi asli) ---------- */
   (function(){
     var th=$('dthread'),win=$('demoWin'),run=0,vis=false;
-    var LOGO=document.querySelector('#dmRing img').src;
+    var LOGO=document.querySelector('#dmRing img').src.replace(/nyxen-mark\.webp.*$/,'nyxen-load.webp?v=2');
     function sleep(ms){return new Promise(function(r){setTimeout(r,ms)})}
     var CMD='launch $NYXEN · 1B supply · 1% fee · sniper guard 30s · first buy 0.5 HYPE';
     var STEPS=[['Photo and links saved',500],['Opening a **HYPE pool** on Elysium',400],['Waiting for your signature',900],['Created on Elysium in **0.3 s**',500],['First buy: **0.5 HYPE**, sniper-fee free',500],['Live on **Dexscreener & GMGN**',700]];
